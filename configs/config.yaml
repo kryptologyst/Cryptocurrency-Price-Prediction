@@ -1,0 +1,115 @@
+# Configuration for Cryptocurrency Price Prediction
+# Research Demo - Not Investment Advice
+
+# Data Configuration
+data:
+  symbols: ["BTC-USD", "ETH-USD", "ADA-USD"]
+  start_date: "2015-01-01"
+  end_date: "2024-01-01"
+  features:
+    - "Close"
+    - "Volume"
+    - "High"
+    - "Low"
+    - "Open"
+  
+# Feature Engineering
+features:
+  technical_indicators:
+    - "sma_7"
+    - "sma_30"
+    - "ema_12"
+    - "ema_26"
+    - "rsi_14"
+    - "macd"
+    - "bb_upper"
+    - "bb_lower"
+    - "atr_14"
+    - "stoch_k"
+    - "stoch_d"
+  
+  time_features:
+    - "day_of_week"
+    - "month"
+    - "quarter"
+    - "is_month_end"
+    - "is_quarter_end"
+  
+  lag_features:
+    lags: [1, 2, 3, 5, 10, 20]
+    returns: [1, 5, 10, 20]
+    volatilities: [5, 10, 20]
+
+# Model Configuration
+models:
+  lstm:
+    sequence_length: 60
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.2
+    learning_rate: 0.001
+    batch_size: 32
+    epochs: 100
+    early_stopping_patience: 10
+  
+  xgboost:
+    n_estimators: 1000
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    early_stopping_rounds: 50
+  
+  arima:
+    order: [1, 1, 1]
+    seasonal_order: [1, 1, 1, 12]
+
+# Evaluation Configuration
+evaluation:
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  walk_forward_windows: 5
+  min_train_samples: 1000
+  
+  metrics:
+    ml_metrics:
+      - "rmse"
+      - "mae"
+      - "mape"
+      - "smape"
+      - "r2"
+    
+    financial_metrics:
+      - "sharpe_ratio"
+      - "sortino_ratio"
+      - "max_drawdown"
+      - "calmar_ratio"
+      - "hit_rate"
+      - "profit_factor"
+
+# Backtesting Configuration
+backtesting:
+  initial_capital: 100000
+  transaction_cost: 0.001  # 0.1% per trade
+  slippage: 0.0005  # 0.05% slippage
+  position_sizing: "fixed"  # fixed, kelly, risk_parity
+  rebalance_frequency: "daily"
+
+# Risk Management
+risk:
+  max_position_size: 0.1  # 10% max position
+  stop_loss: 0.05  # 5% stop loss
+  take_profit: 0.15  # 15% take profit
+  max_drawdown_limit: 0.2  # 20% max drawdown
+
+# Reproducibility
+random_state: 42
+device: "auto"  # auto, cpu, cuda, mps
+
+# Logging
+logging:
+  level: "INFO"
+  log_file: "logs/crypto_prediction.log"
+  mlflow_tracking: true
+  wandb_project: "crypto-price-prediction"
